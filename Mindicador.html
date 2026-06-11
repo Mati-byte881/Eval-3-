@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindicador - Melodia Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="Index.html">Melodia store &#127925;</a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#myNavbar"
+            aria-controls="myNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catalogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="Compra.html">Compra</a></li>
+        <li class="nav-item"><a class="nav-link" href="empresa.html">Quienes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacta con nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="terminos y condiciones.html">Terminos y condiciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="Mindicador.html">Funciones varias</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="catalogo.html">
+            <i class="bi bi-bag-fill me-1"></i>
+            Comprar <span id="cartBadge" class="badge rounded-pill" style="background:#c9a84c;color:#000;font-size:0.7rem;"></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+    <div class="container">
+        <h1>Mindicador</h1>
+        <div class="breadcrumb-custom mt-2">
+            <a href="Index.html">Inicio</a><span>&rsaquo;</span><span>Mindicador</span>
+        </div>
+    </div>
+</div>
+
+<section class="py-5" style="background:#f4f4f8;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-label">Datos en tiempo real</span>
+            <h2 class="section-title">Indicadores Financieros del Dia</h2>
+            <div class="section-divider mx-auto"></div>
+            <p style="color:var(--color-muted);font-size:.9rem;max-width:560px;margin:0 auto;">
+                Valores obtenidos directamente desde la API de
+                <a href="https://www.mindicador.cl/" target="_blank" rel="noopener"
+                   style="color:var(--color-gold);font-weight:600;">mindicador.cl</a>.
+                Se actualizan automaticamente cada vez que abres esta pagina.
+            </p>
+        </div>
+        <div class="row g-3 mb-5 justify-content-center">
+
+            <div class="col-sm-6 col-lg-4">
+                <div class="indicador-card">
+                    <div class="indicador-icono">&#128200;</div>
+                    <div class="indicador-nombre">UF</div>
+                    <div class="indicador-desc">Unidad de Fomento</div>
+                    <div class="indicador-valor" id="val-uf">
+                        <span class="cargando">Cargando...</span>
+                    </div>
+                    <div class="indicador-fecha" id="fecha-uf"></div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+                <div class="indicador-card">
+                    <div class="indicador-icono">&#127968;</div>
+                    <div class="indicador-nombre">UTM</div>
+                    <div class="indicador-desc">Unidad Tributaria Mensual</div>
+                    <div class="indicador-valor" id="val-utm">
+                        <span class="cargando">Cargando...</span>
+                    </div>
+                    <div class="indicador-fecha" id="fecha-utm"></div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+                <div class="indicador-card">
+                    <div class="indicador-icono">&#128182;</div>
+                    <div class="indicador-nombre">Euro</div>
+                    <div class="indicador-desc">Euro (EUR)</div>
+                    <div class="indicador-valor" id="val-euro">
+                        <span class="cargando">Cargando...</span>
+                    </div>
+                    <div class="indicador-fecha" id="fecha-euro"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mb-4">
+            <span class="section-label">Herramienta de calculo</span>
+            <h2 class="section-title">Conversor de Divisas</h2>
+            <div class="section-divider mx-auto"></div>
+            <p style="color:var(--color-muted);font-size:.85rem;">
+                Los botones se activan automaticamente cuando los valores esten disponibles.
+                Puedes usar <kbd>Enter</kbd> para calcular sin hacer clic.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="converter-card">
+
+                    <div class="converter-header">
+                        <span class="conv-icon">&#128200;</span>
+                        <h5>Conversor UF</h5>
+                    </div>
+
+                    <div class="converter-group">
+                        <label>UF &rarr; Pesos Chilenos</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">UF</span>
+                            <input type="number"
+                                   id="input-uf"
+                                   class="input-conversor"
+                                   placeholder="Ej: 3"
+                                   min="0.01" step="0.01">
+                        </div>
+                        <button class="btn-calcular btn-calc-uf"
+                                onclick="procesarConversion('uf', 'a-pesos')"
+                                disabled>
+                            <i class="bi bi-arrow-right-circle me-1"></i>Calcular en Pesos
+                        </button>
+                    </div>
+
+                    <div class="conv-divider">intercambio</div>
+
+                    <!-- Pesos → UF -->
+                    <div class="converter-group">
+                        <label>Pesos Chilenos &rarr; UF</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">$</span>
+                            <input type="number"
+                                   id="input-pesos-uf"
+                                   class="input-conversor"
+                                   placeholder="Ej: 1000000"
+                                   min="1" step="1">
+                        </div>
+                        <button class="btn-calcular btn-calc-uf"
+                                onclick="procesarConversion('uf', 'desde-pesos')"
+                                disabled>
+                            <i class="bi bi-arrow-right-circle me-1"></i>Calcular en UF
+                        </button>
+                    </div>
+                    <div class="resultado-box" id="resultado-uf"></div>
+
+                </div>
+            </div>
+            <!-- ===== Conversor UTM ===== -->
+            <div class="col-md-4">
+                <div class="converter-card">
+
+                    <div class="converter-header">
+                        <span class="conv-icon">&#127968;</span>
+                        <h5>Conversor UTM</h5>
+                    </div>
+
+                    <!-- UTM a Pesos -->
+                    <div class="converter-group">
+                        <label>UTM &rarr; Pesos Chilenos</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">UTM</span>
+                            <input type="number"
+                                   id="input-utm"
+                                   class="input-conversor"
+                                   placeholder="Ej: 1"
+                                   min="0.01" step="0.01">
+                        </div>
+                        <button class="btn-calcular btn-calc-utm"
+                                onclick="procesarConversion('utm', 'a-pesos')"
+                                disabled>
+                            <i class="bi bi-arrow-right-circle me-1"></i>Calcular en Pesos
+                        </button>
+                    </div>
+
+                    <div class="conv-divider">intercambio</div>
+
+                    <!-- Pesos a UTM -->
+                    <div class="converter-group">
+                        <label>Pesos Chilenos &rarr; UTM</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">$</span>
+                            <input type="number"
+                                   id="input-pesos-utm"
+                                   class="input-conversor"
+                                   placeholder="Ej: 1000000"
+                                   min="1" step="1">
+                        </div>
+                        <button class="btn-calcular btn-calc-utm"
+                                onclick="procesarConversion('utm', 'desde-pesos')"
+                                disabled>
+                            <i class="bi bi-arrow-right-circle me-1"></i>Calcular en UTM
+                        </button>
+                    </div>
+
+                    <!-- Resultado -->
+                    <div class="resultado-box" id="resultado-utm"></div>
+
+                </div>
+            </div>
+            <!-- ===== Conversor EURO ===== -->
+            <div class="col-md-4">
+                <div class="converter-card">
+
+                    <div class="converter-header">
+                        <span class="conv-icon">&#128182;</span>
+                        <h5>Conversor Euro</h5>
+                    </div>
+
+                    <!-- Euro a Pesos -->
+                    <div class="converter-group">
+                        <label>Euro &rarr; Pesos Chilenos</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">€</span>
+                            <input type="number"
+                                   id="input-euro"
+                                   class="input-conversor"
+                                   placeholder="Ej: 100"
+                                   min="0.01" step="0.01">
+                        </div>
+                        <button class="btn-calcular btn-calc-euro"
+                                onclick="procesarConversion('euro', 'a-pesos')"
+                                disabled>
+                            <i class="bi bi-arrow-right-circle me-1"></i>Calcular en Pesos
+                        </button>
+                    </div>
+
+                    <div class="conv-divider">intercambio</div>
+
+                    <!-- Pesos a Euro -->
+                    <div class="converter-group">
+                        <label>Pesos Chilenos &rarr; Euro</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">$</span>
+                            <input type="number"
+                                   id="input-pesos-euro"
+                                   class="input-conversor"
+                                   placeholder="Ej: 1000000"
+                                   min="1" step="1">
+                        </div>
+                        <button class="btn-calcular btn-calc-euro"
+                                onclick="procesarConversion('euro', 'desde-pesos')"
+                                disabled>
+                            <i class="bi bi-arrow-right-circle me-1"></i>Calcular en Euro
+                        </button>
+                    </div>
+
+                    <!-- Resultado -->
+                    <div class="resultado-box" id="resultado-euro"></div>
+
+                </div>
+            </div>
+        </div><!-- /conversores -->
+
+
+        <!-- CALCULADOR DE EDAD -->
+        <div class="text-center mt-5 mb-4">
+            <span class="section-label">Herramienta extra</span>
+            <h2 class="section-title">Calculador de Edad</h2>
+            <div class="section-divider mx-auto"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="converter-card">
+
+                    <div class="converter-header">
+                        <span class="conv-icon">&#127874;</span>
+                        <h5>Calcula tu edad exacta</h5>
+                    </div>
+
+                    <div class="converter-group">
+                        <label for="fechaNacimiento">Fecha de nacimiento</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">&#128197;</span>
+                            <input type="date"
+                                   id="fechaNacimiento"
+                                   class="input-conversor"
+                                   max="2026-06-09">
+                        </div>
+                        <button class="btn-calcular" onclick="calcularEdad()">
+                            <i class="bi bi-person-fill me-1"></i>Calcular edad
+                        </button>
+                    </div>
+
+                    <div class="resultado-box" id="resultadoEdad"></div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ENCRIPTADOR — Cifrado Cesar -->
+        <div class="text-center mt-5 mb-4">
+            <span class="section-label">Herramienta de seguridad</span>
+            <h2 class="section-title">Encriptador de Texto</h2>
+            <div class="section-divider mx-auto"></div>
+            <p style="color:var(--color-muted);font-size:.85rem;">
+                Usa el <strong>Cifrado Cesar</strong>: cada letra se desplaza N posiciones
+                en el alfabeto segun la clave que elijas. El resultado se guarda en localStorage.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6">
+                <div class="converter-card">
+                    <div class="converter-header">
+                        <span class="conv-icon">&#128274;</span>
+                        <h5>Cifrado Cesar</h5>
+                    </div>
+
+                    <!-- Texto a cifrado -->
+                    <div class="converter-group">
+                        <label for="textoOriginal">Texto a encriptar / desencriptar</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">&#9998;</span>
+                            <input type="text"
+                                   id="textoOriginal"
+                                   class="input-conversor"
+                                   placeholder="Escribe tu mensaje aqui...">
+                        </div>
+                    </div>
+                    <div class="converter-group">
+                        <label for="claveCesar">Clave de desplazamiento (1 hasta 25)</label>
+                        <div class="input-wrap">
+                            <span class="input-affix">&#128273;</span>
+                            <input type="number"
+                                   id="claveCesar"
+                                   class="input-conversor"
+                                   value="3" min="1" max="25">
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-calcular" onclick="encriptar()" style="flex:1;">
+                            <i class="bi bi-lock-fill me-1"></i>Encriptar
+                        </button>
+                        <button class="btn-calcular" onclick="desencriptar()"
+                                style="flex:1;background:var(--color-muted);color:#fff;">
+                            <i class="bi bi-unlock-fill me-1"></i>Desencriptar
+                        </button>
+                    </div>
+
+                    <div class="resultado-box" id="resultadoEnc"></div>
+
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="converter-card">
+
+                    <div class="converter-header">
+                        <span class="conv-icon">&#128203;</span>
+                        <h5>Historial guardado</h5>
+                    </div>
+
+                    <p style="font-size:.75rem;color:#aaa;margin:0 0 .5rem;">
+                        Los ultimos 5 mensajes encriptados se guardan automaticamente en localStorage.
+                    </p>
+                    <div id="historialEnc" style="flex:1;"></div>
+                    <button class="btn-calcular"
+                            onclick="limpiarHistorial()"
+                            style="background:#dc3545;color:#fff;margin-top:.8rem;">
+                        <i class="bi bi-trash-fill me-1"></i>Limpiar historial
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="mindicador-source">
+            <i class="bi bi-info-circle-fill me-2" style="color:var(--color-gold);"></i>
+            Datos provistos por la API publica de
+            <a href="https://www.mindicador.cl/" target="_blank" rel="noopener">mindicador.cl</a>.
+            Los valores corresponden al dia de hoy y se actualizan diariamente.
+            Esta pagina no almacena ni modifica los datos originales.
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer mt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="footer-brand">MelodiaStore</div>
+                <p class="footer-desc">La tienda de instrumentos musicales mas completa de Chile desde 2016.</p>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Tienda</div>
+                <a href="Catalogo.html" class="footer-link">Guitarras/ukeleles</a>
+                <a href="Catalogo.html" class="footer-link">Teclados</a>
+                <a href="Catalogo.html" class="footer-link">Tambores</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Empresa</div>
+                <a href="empresa.html" class="footer-link">Quienes Somos</a>
+                <a href="Contacto.html" class="footer-link">Contactanos</a>
+                <a href="terminos y condiciones.html" class="footer-link">Terminos</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Redes</div>
+                <a href="#" class="footer-link">Twitter / X</a>
+                <a href="#" class="footer-link">Instagram</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Contacto</div>
+                <p class="footer-desc">Chile</p>
+                <p class="footer-desc">+56 9 1234 5678</p>
+                <p class="footer-desc">informacion@melodiastore.cl</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            2024 MelodiaStore. Todos los derechos reservados. |
+            <a href="terminos y condiciones.html">Terminos y Condiciones</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* MINDICADOR */
+
+var API_BASE = 'https://mindicador.cl/api';
+
+var indicadores = {
+    uf:{ valor: null, nombre: 'UF',   descripcion: 'Unidad de Fomento'},
+    utm:{ valor: null, nombre: 'UTM',  descripcion: 'Unidad Tributaria Mensual'},
+    euro:{ valor: null, nombre: 'Euro', descripcion: 'Euro (EUR)'}
+};
+
+async function obtenerIndicador(codigo) {
+    var url  = API_BASE + '/' + codigo;
+    var respuesta = await fetch(url);
+
+    if (!respuesta.ok) {
+        throw new Error('Error del servidor: ' + respuesta.status);
+    }
+
+    var datos = await respuesta.json();
+
+    var ultimo = datos.serie[0];
+
+    return {
+        valor: ultimo.valor,
+        fecha: new Date(ultimo.fecha).toLocaleDateString('es-CL', {
+            day: '2-digit', month: 'long', year: 'numeric'
+        })
+    };
+}
+
+async function cargarIndicadores() {
+    var codigos = ['uf', 'utm', 'euro'];
+
+    for (var i = 0; i < codigos.length; i++) {
+        var codigo = codigos[i];
+
+        mostrarCargando(codigo);
+
+        try {
+            var datos = await obtenerIndicador(codigo);
+            indicadores[codigo].valor = datos.valor;
+            actualizarTarjeta(codigo, datos.valor, datos.fecha);
+            habilitarBotones(codigo);
+
+        } catch (error) {
+            mostrarErrorTarjeta(codigo, 'No se pudo conectar con la API.');
+            console.error('[Mindicador] Error al cargar ' + codigo + ':', error.message);
+        }
+    }
+}
+
+function mostrarCargando(codigo) {
+    var el = document.getElementById('val-' + codigo);
+    if (el) el.innerHTML = '<span class="cargando">Obteniendo valor...</span>';
+}
+
+function actualizarTarjeta(codigo, valor, fecha) {
+    var elVal   = document.getElementById('val-'   + codigo);
+    var elFecha = document.getElementById('fecha-' + codigo);
+    if (elVal)   elVal.textContent   = formatearPeso(valor);
+    if (elFecha) elFecha.textContent = 'Vigente al ' + fecha;
+}
+
+function mostrarErrorTarjeta(codigo, mensaje) {
+    var el = document.getElementById('val-' + codigo);
+    if (el) {
+        el.innerHTML = '<span style="color:#dc3545;font-size:.85rem;">' +
+          '<i class="bi bi-wifi-off me-1"></i>' + mensaje + '</span>';
+    }
+}
+
+function habilitarBotones(codigo) {
+    var btns = document.querySelectorAll('.btn-calc-' + codigo);
+    btns.forEach(function(btn) { btn.disabled = false; });
+}
+
+function calcularAPesos(codigo, cantidad) {
+    var valor = indicadores[codigo].valor;
+
+    if (valor === null)          throw new Error('El valor del indicador aun no ha cargado. Espera un momento.');
+    if (isNaN(cantidad))         throw new Error('Ingresa un numero valido.');
+    if (cantidad <= 0)           throw new Error('El valor debe ser mayor a 0.');
+
+    return cantidad * valor;
+}
+
+function calcularDesdePesos(codigo, pesos) {
+    var valor = indicadores[codigo].valor;
+
+    if (valor === null) throw new Error('El valor del indicador aun no ha cargado. Espera un momento.');
+    if (isNaN(pesos))   throw new Error('Ingresa un numero valido.');
+    if (pesos <= 0)     throw new Error('El valor debe ser mayor a 0.');
+
+    return pesos / valor;
+}
+
+function procesarConversion(codigo, direccion) {
+    var resultadoEl = document.getElementById('resultado-' + codigo);
+    var texto;
+
+    try {
+        if (direccion === 'a-pesos') {
+            var cantidad = parseFloat(document.getElementById('input-' + codigo).value);
+            var pesos    = calcularAPesos(codigo, cantidad);
+
+            texto = formatearDecimal(cantidad, 4) + ' ' + indicadores[codigo].nombre +
+                    ' &rarr; <strong style="color:var(--color-gold);font-size:1.05rem;">' +
+                    formatearPeso(pesos) + '</strong>';
+
+        } else {
+            var montoPesos = parseFloat(document.getElementById('input-pesos-' + codigo).value);
+            var unidades   = calcularDesdePesos(codigo, montoPesos);
+
+            texto = formatearPeso(montoPesos) +
+                    ' &rarr; <strong style="color:var(--color-gold);font-size:1.05rem;">' +
+                    formatearDecimal(unidades, 6) + ' ' + indicadores[codigo].nombre + '</strong>';
+        }
+
+        resultadoEl.innerHTML  = texto;
+        resultadoEl.className  = 'resultado-box show';
+
+    } catch (error) {
+        resultadoEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i>' + error.message;
+        resultadoEl.className = 'resultado-box error';
+    }
+}
+
+function formatearPeso(valor) {
+    return '$ ' + Math.round(valor).toLocaleString('es-CL');
+}
+
+function formatearDecimal(valor, maxDecimales) {
+    return valor.toLocaleString('es-CL', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: maxDecimales
+    });
+}
+
+function calcularEdad() {
+    var input     = document.getElementById('fechaNacimiento').value;
+    var resultado = document.getElementById('resultadoEdad');
+
+    if (!input) {
+        resultado.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> Ingresa tu fecha de nacimiento.';
+        resultado.className = 'resultado-box error';
+        return;
+    }
+
+    var hoy        = new Date();
+    var nacimiento = new Date(input + 'T00:00:00');
+
+    if (nacimiento > hoy) {
+        resultado.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> La fecha no puede ser futura.';
+        resultado.className = 'resultado-box error';
+        return;
+    }
+
+    var años  = hoy.getFullYear() - nacimiento.getFullYear();
+    var meses = hoy.getMonth()    - nacimiento.getMonth();
+    var dias  = hoy.getDate()     - nacimiento.getDate();
+
+    if (dias < 0) {
+        meses--;
+        dias += new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate();
+    }
+    if (meses < 0) {
+        años--;
+        meses += 12;
+    }
+
+    resultado.innerHTML =
+        'Tienes <strong style="color:var(--color-gold);font-size:1.15rem;">' + años + ' años</strong>, ' +
+        meses + ' meses y ' + dias + ' dias.';
+    resultado.className = 'resultado-box show';
+}
+
+function cifradoCesar(texto, clave) {
+    var resultado = '';
+
+    for (var i = 0; i < texto.length; i++) {
+        var codigo = texto.charCodeAt(i);
+
+        if (codigo >= 65 && codigo <= 90) {
+            resultado += String.fromCharCode(((codigo - 65 + clave) % 26) + 65);
+
+        } else if (codigo >= 97 && codigo <= 122) {
+            resultado += String.fromCharCode(((codigo - 97 + clave) % 26) + 97);
+
+        } else {
+            resultado += texto[i];
+        }
+    }
+
+    return resultado;
+}
+
+/* localStorage. */
+function encriptar() {
+    var texto   = document.getElementById('textoOriginal').value;
+    var clave   = parseInt(document.getElementById('claveCesar').value);
+    var resEl   = document.getElementById('resultadoEnc');
+
+    if (!texto.trim()) {
+        resEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i>Escribe un texto para encriptar.';
+        resEl.className = 'resultado-box error';
+        return;
+    }
+    if (isNaN(clave) || clave < 1 || clave > 25) {
+        resEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i>La clave debe estar entre 1 y 25.';
+        resEl.className = 'resultado-box error';
+        return;
+    }
+
+    var cifrado = cifradoCesar(texto, clave);
+
+    resEl.innerHTML =
+        'Original: <code style="background:#f8f9fa;padding:.1rem .4rem;border-radius:4px;">' + texto + '</code><br>' +
+        'Cifrado&nbsp;&nbsp;: <strong style="color:var(--color-gold);font-size:1rem;">' + cifrado + '</strong>';
+    resEl.className = 'resultado-box show';
+
+    guardarEnHistorial(texto, cifrado, clave, 'Encriptado');
+}
+
+function desencriptar() {
+    var texto = document.getElementById('textoOriginal').value;
+    var clave = parseInt(document.getElementById('claveCesar').value);
+    var resEl = document.getElementById('resultadoEnc');
+
+    if (!texto.trim()) {
+        resEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i>Pega el texto cifrado para desencriptar.';
+        resEl.className = 'resultado-box error';
+        return;
+    }
+
+    var descifrado = cifradoCesar(texto, 26 - clave);
+
+    resEl.innerHTML =
+        'Cifrado&nbsp;&nbsp;: <code style="background:#f8f9fa;padding:.1rem .4rem;border-radius:4px;">' + texto + '</code><br>' +
+        'Original&nbsp;&nbsp;: <strong style="color:var(--color-gold);font-size:1rem;">' + descifrado + '</strong>';
+    resEl.className = 'resultado-box show';
+
+    guardarEnHistorial(texto, descifrado, clave, 'Desencriptado');
+}
+
+function guardarEnHistorial(entrada, salida, clave, tipo) {
+    var historial = JSON.parse(localStorage.getItem('enc_historial') || '[]');
+
+    historial.unshift({
+        entrada : entrada,
+        salida  : salida,
+        clave   : clave,
+        tipo    : tipo,
+        fecha   : new Date().toLocaleString('es-CL')
+    });
+
+    if (historial.length > 5) historial = historial.slice(0, 5);
+
+    localStorage.setItem('enc_historial', JSON.stringify(historial));
+    renderizarHistorial();
+}
+
+function renderizarHistorial() {
+    var historial = JSON.parse(localStorage.getItem('enc_historial') || '[]');
+    var cont = document.getElementById('historialEnc');
+
+    if (historial.length === 0) {
+        cont.innerHTML = '<p style="color:#bbb;font-size:.82rem;text-align:center;padding:1rem 0;">Sin registros aun.</p>';
+        return;
+    }
+
+    var html = '';
+    historial.forEach(function(item) {
+        html +=
+            '<div style="padding:.55rem 0;border-bottom:1px solid #f0f0f0;">' +
+              '<div style="font-size:.7rem;color:#bbb;margin-bottom:.2rem;">' +
+                item.fecha + ' &middot; Clave: ' + item.clave + ' &middot; ' + item.tipo +
+              '</div>' +
+              '<div style="font-size:.8rem;color:#555;">&#9998; ' + item.entrada + '</div>' +
+              '<div style="font-size:.8rem;color:var(--color-gold);font-weight:600;">&#128274; ' + item.salida + '</div>' +
+            '</div>';
+    });
+    cont.innerHTML = html;
+}
+
+function limpiarHistorial() {
+    if (!confirm('Seguro que deseas borrar el historial de encriptacion?')) return;
+    localStorage.removeItem('enc_historial');
+    renderizarHistorial();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    cargarIndicadores();
+    renderizarHistorial(); 
+    document.querySelectorAll('.input-conversor').forEach(function(input) {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                var grupo = this.closest('.converter-group');
+                if (grupo) {
+                    var btn = grupo.querySelector('.btn-calcular');
+                    if (btn && !btn.disabled) btn.click();
+                }
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

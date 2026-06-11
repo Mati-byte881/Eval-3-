@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo - Melodia Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="Index.html">Melodia store &#127925;</a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#myNavbar"
+            aria-controls="myNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catalogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="Compra.html">Compra</a></li>
+        <li class="nav-item"><a class="nav-link" href="empresa.html">Quienes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacta con nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="terminos y condiciones.html">Terminos y condiciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="Mindicador.html">Funciones varias</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="catalogo.html">
+            <i class="bi bi-bag-fill me-1"></i>
+            Comprar <span id="cartBadge" class="badge rounded-pill" style="background:#c9a84c;color:#000;font-size:0.7rem;"></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page-hero">
+    <div class="container">
+        <h1>Catalogo de Productos</h1>
+        <div class="breadcrumb-custom mt-2">
+            <a href="Index.html">Inicio</a><span>&rsaquo;</span><span>Catalogo</span>
+        </div>
+    </div>
+</div>
+
+<section class="py-4" style="background:#f4f4f8;">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div>
+            <h3 style="font-weight:800;color:#1a1a1a;margin:0;">Nuestros Productos</h3>
+            <span style="font-size:.83rem;color:#888;" id="contadorProductos"></span>
+          </div>
+          <button onclick="mostrarFormulario('agregar')" class="btn-agregar">
+            <i class="bi bi-plus-circle-fill me-1"></i>Agregar Producto
+          </button>
+        </div>
+
+        <div id="panelFormulario" style="display:none;">
+          <div class="crud-panel">
+            <h5 id="tituloFormulario">Agregar Producto</h5>
+            <form id="formProducto" novalidate>
+              <div class="row g-3">
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold" for="prodNombre">Nombre *</label>
+                  <input type="text" id="prodNombre" class="form-control" placeholder="Ej: Guitarra Criolla">
+                  <span class="v-msg" id="vNombre"></span>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold" for="prodPrecio">Precio (CLP) *</label>
+                  <input type="number" id="prodPrecio" class="form-control" placeholder="Ej: 150000" min="1">
+                  <span class="v-msg" id="vPrecio"></span>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold" for="prodCategoria">Categoria *</label>
+                  <select id="prodCategoria" class="form-select">
+                    <option value="">-- Selecciona --</option>
+                    <option value="Guitarras">Guitarras</option>
+                    <option value="Percusion">Percusion</option>
+                    <option value="Teclados">Teclados</option>
+                    <option value="Cuerdas">Cuerdas</option>
+                    <option value="Vientos">Vientos</option>
+                    <option value="Accesorios">Accesorios</option>
+                  </select>
+                  <span class="v-msg" id="vCategoria"></span>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold" for="prodImagen">URL de Imagen</label>
+                  <input type="text" id="prodImagen" class="form-control" placeholder="Imagenes/foto.jpg o URL web">
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-bold" for="prodDescripcion">Descripcion *</label>
+                  <textarea id="prodDescripcion" class="form-control" rows="2" placeholder="Describe el producto (minimo 10 caracteres)..."></textarea>
+                  <span class="v-msg" id="vDescripcion"></span>
+                </div>
+
+              </div>
+
+              <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn-agregar"><i class="bi bi-floppy-fill me-1"></i>Guardar</button>
+                <button type="button" onclick="ocultarFormulario()"
+                        style="border:1px solid #c9a84c;color:#c9a84c;background:transparent;border-radius:6px;padding:.35rem 1rem;font-weight:700;cursor:pointer;">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="row g-3" id="gridProductos">
+          <div class="col-12 text-center py-5 text-muted">Cargando productos...</div>
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+        <div class="mini-cart">
+          <h5><i class="bi bi-cart3 me-2"></i>Mi Carrito <span id="cartCounter" style="font-size:.8rem;color:#aaa;font-weight:400;"></span></h5>
+          <div id="listaCarrito">
+            <div class="cart-empty"><i class="bi bi-cart-x"></i><p>Tu carrito esta vacio</p></div>
+          </div>
+          <div class="cart-total-row">
+            <span class="cart-total-label">Total:</span>
+            <span class="cart-total-val" id="cartTotal">$ 0</span>
+          </div>
+          <button class="btn-pagar" id="btnPagar" onclick="irAPagar()">
+            Ir a Pagar &rarr;
+          </button>
+          <button class="btn-vaciar" onclick="vaciarCarrito()">
+            <i class="bi bi-trash me-1"></i>Vaciar carrito
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer mt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="footer-brand">MelodiaStore</div>
+                <p class="footer-desc">La tienda de instrumentos musicales mas completa de Chile desde 2016.</p>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Tienda</div>
+                <a href="Catalogo.html" class="footer-link">Guitarras/ukeleles</a>
+                <a href="Catalogo.html" class="footer-link">Teclados</a>
+                <a href="Catalogo.html" class="footer-link">Tambores</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Empresa</div>
+                <a href="empresa.html" class="footer-link">Quienes Somos</a>
+                <a href="Contacto.html" class="footer-link">Contactanos</a>
+                <a href="terminos y condiciones.html" class="footer-link">Terminos</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Redes</div>
+                <a href="#" class="footer-link">Twitter / X</a>
+                <a href="#" class="footer-link">Instagram</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Contacto</div>
+                <p class="footer-desc">Chile</p>
+                <p class="footer-desc">+56 9 1234 5678</p>
+                <p class="footer-desc">informacion@melodiastore.cl</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            2024 MelodiaStore. Todos los derechos reservados. |
+            <a href="terminos y condiciones.html">Terminos y Condiciones</a>
+        </div>
+    </div>
+</footer>
+
+<div class="toast-notif" id="toastNotif">
+    <i class="bi bi-check-circle-fill me-2" style="color:#c9a84c;"></i>
+    <span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+var productos = [
+    {
+        id: 1,
+        nombre: 'Ukelele Soprano Cordoba',
+        precio: 80000,
+        descripcion: 'Ukelele soprano de caoba con trastes de nylon, afinadores cromados y estuche incluido.',
+        imagen: 'Imagenes/Guitarra-unsplash.jpg',
+        categoria: 'Cuerdas'
+    },
+    {
+        id: 2,
+        nombre: 'Tarola Profesional',
+        precio: 120000,
+        descripcion: 'Tarola de madera de alta calidad con parche Remo, aros de cromo y mecanismo ajustable.',
+        imagen: 'Imagenes/Tambor-unsplash.jpg',
+        categoria: 'Percusion'
+    },
+    {
+        id: 3,
+        nombre: 'Piano Digital',
+        precio: 130000,
+        descripcion: 'Piano digital de 61 teclas con polifonia de 128 voces, altavoces integrados y pedal incluido.',
+        imagen: 'https://images.unsplash.com/photo-1552422535-c45813c61732?w=400&auto=format&fit=crop',
+        categoria: 'Teclados'
+    },
+    {
+        id: 4,
+        nombre: 'Guitarra Acustica',
+        precio: 250000,
+        descripcion: 'Guitarra acustica de tapa solida con cuerdas de acero, ideal para todos los niveles.',
+        imagen: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=400&auto=format&fit=crop',
+        categoria: 'Guitarras'
+    }
+];
+
+var carrito = JSON.parse(localStorage.getItem('melodiaCarrito')) || [];
+var nextId       = 5;      /* contador para nuevos IDs */
+var modoEdicion  = false;
+var idEditando   = null;
+
+function renderProductos() {
+    var grid = document.getElementById('gridProductos');
+    var contador = document.getElementById('contadorProductos');
+
+    if (contador) {
+        contador.textContent = productos.length + ' producto' + (productos.length !== 1 ? 's' : '');
+    }
+
+    if (productos.length === 0) {
+        grid.innerHTML = '<div class="col-12 text-center py-5 text-muted">' +
+            '<i class="bi bi-box-seam" style="font-size:2.5rem;opacity:.3;display:block;margin-bottom:.5rem;"></i>' +
+            'No hay productos. Usa el boton "Agregar Producto" para crear el primero.' +
+            '</div>';
+        return;
+    }
+
+    var html = '';
+    productos.forEach(function(p) {
+        var enCarrito = carrito.some(function(c) { return c.id === p.id; });
+        html +=
+            '<div class="col-md-6">' +
+              '<div class="prod-card">' +
+                '<div class="prod-img-wrap">' +
+                  '<img src="' + p.imagen + '" alt="' + p.nombre + '" ' +
+                       'onerror="this.src=\'https://via.placeholder.com/300x190?text=Sin+imagen\'">' +
+                '</div>' +
+                '<div class="prod-body">' +
+                  '<span class="badge-cat">' + p.categoria + '</span>' +
+                  '<h5 class="prod-nombre">' + p.nombre + '</h5>' +
+                  '<p class="prod-desc">' + p.descripcion + '</p>' +
+                  '<div class="d-flex align-items-center justify-content-between mt-auto">' +
+                    '<span class="prod-precio">$ ' + p.precio.toLocaleString('es-CL') + '</span>' +
+                    '<button onclick="agregarAlCarrito(' + p.id + ')" class="btn-agregar">' +
+                      '<i class="bi bi-cart-plus me-1"></i>' + (enCarrito ? 'Agregar mas' : 'Agregar') +
+                    '</button>' +
+                  '</div>' +
+                  '<div class="crud-btns">' +
+                    '<button onclick="editarProducto(' + p.id + ')" class="btn-edit">' +
+                      '<i class="bi bi-pencil-fill me-1"></i>Editar' +
+                    '</button>' +
+                    '<button onclick="eliminarProducto(' + p.id + ')" class="btn-del">' +
+                      '<i class="bi bi-trash-fill me-1"></i>Eliminar' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+    });
+    grid.innerHTML = html;
+}
+
+function mostrarFormulario(modo, id) {
+    var panel   = document.getElementById('panelFormulario');
+    var titulo  = document.getElementById('tituloFormulario');
+
+    limpiarValidaciones();
+    document.getElementById('formProducto').reset();
+
+    if (modo === 'agregar') {
+        modoEdicion = false;
+        idEditando  = null;
+        titulo.innerHTML = '<i class="bi bi-plus-circle-fill me-2"></i>Agregar Producto';
+    } else {
+        modoEdicion = true;
+        idEditando  = id;
+        titulo.innerHTML = '<i class="bi bi-pencil-fill me-2"></i>Editar Producto';
+
+        var p = null;
+        productos.forEach(function(prod) { if (prod.id === id) p = prod; });
+        if (p) {
+            document.getElementById('prodNombre').value      = p.nombre;
+            document.getElementById('prodPrecio').value      = p.precio;
+            document.getElementById('prodDescripcion').value = p.descripcion;
+            document.getElementById('prodImagen').value      = p.imagen;
+            document.getElementById('prodCategoria').value   = p.categoria;
+        }
+    }
+
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function ocultarFormulario() {
+    document.getElementById('panelFormulario').style.display = 'none';
+    document.getElementById('formProducto').reset();
+    limpiarValidaciones();
+    modoEdicion = false;
+    idEditando  = null;
+}
+
+function guardarProducto(e) {
+    e.preventDefault();
+    if (!validarFormulario()) return;
+
+    var nombre      = document.getElementById('prodNombre').value.trim();
+    var precio      = parseInt(document.getElementById('prodPrecio').value);
+    var descripcion = document.getElementById('prodDescripcion').value.trim();
+    var imagen      = document.getElementById('prodImagen').value.trim();
+    var categoria   = document.getElementById('prodCategoria').value;
+
+    if (!imagen) imagen = 'https://via.placeholder.com/300x190?text=' + encodeURIComponent(nombre);
+
+    if (modoEdicion) {
+        for (var i = 0; i < productos.length; i++) {
+            if (productos[i].id === idEditando) {
+                productos[i] = { id: idEditando, nombre: nombre, precio: precio, descripcion: descripcion, imagen: imagen, categoria: categoria };
+                break;
+            }
+        }
+        mostrarToast('Producto actualizado correctamente.');
+    } else {
+        productos.push({ id: nextId++, nombre: nombre, precio: precio, descripcion: descripcion, imagen: imagen, categoria: categoria });
+        mostrarToast('Producto agregado al catalogo.');
+    }
+
+    ocultarFormulario();
+    renderProductos();
+}
+
+function eliminarProducto(id) {
+    if (!confirm('Seguro que deseas eliminar este producto del catalogo?')) return;
+
+    productos = productos.filter(function(p) { return p.id !== id; });
+    carrito   = carrito.filter(function(c) { return c.id !== id; });
+
+    guardarCarrito();
+    renderProductos();
+    renderCarrito();
+    mostrarToast('Producto eliminado del catalogo.');
+}
+
+function editarProducto(id) {
+    mostrarFormulario('editar', id);
+}
+
+function validarFormulario() {
+    var nombre      = document.getElementById('prodNombre');
+    var precio      = document.getElementById('prodPrecio');
+    var descripcion = document.getElementById('prodDescripcion');
+    var categoria   = document.getElementById('prodCategoria');
+
+    var v1 = validarCampo(nombre,      'vNombre',      nombre.value.trim().length >= 3,          'Minimo 3 caracteres.');
+    var v2 = validarCampo(precio,      'vPrecio',      parseInt(precio.value) > 0,               'Ingresa un precio mayor a 0.');
+    var v3 = validarCampo(descripcion, 'vDescripcion', descripcion.value.trim().length >= 10,    'Minimo 10 caracteres.');
+    var v4 = validarCampo(categoria,   'vCategoria',   categoria.value !== '',                   'Selecciona una categoria.');
+
+    return v1 && v2 && v3 && v4;
+}
+
+function validarCampo(campo, msgId, condicion, mensaje) {
+    var span = document.getElementById(msgId);
+    campo.classList.remove('campo-ok', 'campo-mal');
+    if (condicion) {
+        campo.classList.add('campo-ok');
+        if (span) { span.textContent = ''; span.className = 'v-msg v-ok'; }
+        return true;
+    } else {
+        campo.classList.add('campo-mal');
+        if (span) { span.textContent = mensaje; span.className = 'v-msg v-error'; }
+        return false;
+    }
+}
+
+function limpiarValidaciones() {
+    ['prodNombre','prodPrecio','prodDescripcion','prodCategoria'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('campo-ok','campo-mal');
+    });
+    ['vNombre','vPrecio','vDescripcion','vCategoria'].forEach(function(id) {
+        var sp = document.getElementById(id);
+        if (sp) { sp.textContent = ''; sp.className = 'v-msg'; }
+    });
+}
+
+function agregarAlCarrito(id) {
+    var prod = null;
+    productos.forEach(function(p) { if (p.id === id) prod = p; });
+    if (!prod) return;
+
+    var existente = null;
+    carrito.forEach(function(c) { if (c.id === id) existente = c; });
+
+    if (existente) {
+        existente.cantidad += 1;
+    } else {
+        carrito.push({
+            id: prod.id, nombre: prod.nombre,
+            precio: prod.precio, imagen: prod.imagen, cantidad: 1
+        });
+    }
+
+    guardarCarrito();
+    renderCarrito();
+    renderProductos(); 
+    mostrarToast('"' + prod.nombre + '" agregado al carrito.');
+}
+
+function cambiarCantidad(id, delta) {
+    var item = null;
+    carrito.forEach(function(c) { if (c.id === id) item = c; });
+    if (!item) return;
+
+    item.cantidad += delta;
+    if (item.cantidad <= 0) {
+        quitarDelCarrito(id);
+        return;
+    }
+    guardarCarrito();
+    renderCarrito();
+}
+
+function quitarDelCarrito(id) {
+    carrito = carrito.filter(function(c) { return c.id !== id; });
+    guardarCarrito();
+    renderCarrito();
+    renderProductos();
+}
+
+function vaciarCarrito() {
+    if (carrito.length === 0) return;
+    if (!confirm('Seguro que deseas vaciar el carrito?')) return;
+    carrito = [];
+    guardarCarrito();
+    renderCarrito();
+    renderProductos();
+    mostrarToast('Carrito vaciado.');
+}
+
+function renderCarrito() {
+    var lista    = document.getElementById('listaCarrito');
+    var totalEl  = document.getElementById('cartTotal');
+    var counter  = document.getElementById('cartCounter');
+    var btnPagar = document.getElementById('btnPagar');
+
+    if (carrito.length === 0) {
+        lista.innerHTML = '<div class="cart-empty"><i class="bi bi-cart-x"></i><p>Tu carrito esta vacio</p></div>';
+        if (totalEl)  totalEl.textContent  = '$ 0';
+        if (counter)  counter.textContent  = '';
+        if (btnPagar) btnPagar.disabled = true;
+
+        var badge = document.getElementById('cartBadge');
+        if (badge) badge.textContent = '';
+        return;
+    }
+
+    var total = 0;
+    var html  = '';
+    var totalItems = 0;
+
+    carrito.forEach(function(item) {
+        var subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        totalItems += item.cantidad;
+        html +=
+            '<div class="cart-item-mini">' +
+              '<img src="' + item.imagen + '" alt="' + item.nombre + '" onerror="this.src=\'https://via.placeholder.com/44\'">' +
+              '<div class="cart-item-info">' +
+                '<span class="cart-item-nombre">' + item.nombre + '</span>' +
+                '<span class="cart-item-sub">$ ' + subtotal.toLocaleString('es-CL') + '</span>' +
+              '</div>' +
+              '<div class="qty-ctrl">' +
+                '<button class="qty-btn" onclick="cambiarCantidad(' + item.id + ', -1)">&#8722;</button>' +
+                '<span class="qty-num">' + item.cantidad + '</span>' +
+                '<button class="qty-btn" onclick="cambiarCantidad(' + item.id + ', 1)">&#43;</button>' +
+              '</div>' +
+              '<button class="btn-remove-item" onclick="quitarDelCarrito(' + item.id + ')" title="Quitar"><i class="bi bi-x-lg"></i></button>' +
+            '</div>';
+    });
+
+    lista.innerHTML = html;
+    if (totalEl)  totalEl.textContent  = '$ ' + total.toLocaleString('es-CL');
+    if (counter)  counter.textContent  = '(' + totalItems + ')';
+    if (btnPagar) btnPagar.disabled    = false;
+
+    var badge = document.getElementById('cartBadge');
+    if (badge) badge.textContent = totalItems > 0 ? totalItems : '';
+}
+
+function guardarCarrito() {
+    localStorage.setItem('melodiaCarrito', JSON.stringify(carrito));
+}
+
+function irAPagar() {
+    if (carrito.length === 0) {
+        mostrarToast('Agrega al menos un producto antes de pagar.');
+        return;
+    }
+    guardarCarrito();
+    window.location.href = 'Compra.html';
+}
+
+function mostrarToast(msg) {
+    var t = document.getElementById('toastNotif');
+    var m = document.getElementById('toastMsg');
+    if (!t) return;
+    m.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2600);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    renderProductos();
+    renderCarrito();
+
+    document.getElementById('formProducto').addEventListener('submit', guardarProducto);
+
+    document.getElementById('prodNombre').addEventListener('blur', function() {
+        validarCampo(this, 'vNombre', this.value.trim().length >= 3, 'Minimo 3 caracteres.');
+    });
+    document.getElementById('prodPrecio').addEventListener('blur', function() {
+        validarCampo(this, 'vPrecio', parseInt(this.value) > 0, 'Precio debe ser mayor a 0.');
+    });
+    document.getElementById('prodDescripcion').addEventListener('blur', function() {
+        validarCampo(this, 'vDescripcion', this.value.trim().length >= 10, 'Minimo 10 caracteres.');
+    });
+    document.getElementById('prodCategoria').addEventListener('change', function() {
+        validarCampo(this, 'vCategoria', this.value !== '', 'Selecciona una categoria.');
+    });
+});
+
+</script>
+
+</body>
+</html>

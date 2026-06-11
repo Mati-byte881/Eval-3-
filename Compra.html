@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Melodia Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="Index.html">Melodia store &#127925;</a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#myNavbar"
+            aria-controls="myNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catalogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="Compra.html">Compra</a></li>
+        <li class="nav-item"><a class="nav-link" href="empresa.html">Quienes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacta con nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="terminos y condiciones.html">Terminos y condiciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="Mindicador.html">Funciones varias</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="catalogo.html">
+            <i class="bi bi-bag-fill me-1"></i>Comprar
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+    <div class="container">
+        <h1>Finalizar Compra</h1>
+        <div class="breadcrumb-custom mt-2">
+            <a href="Index.html">Inicio</a>
+            <span>&rsaquo;</span>
+            <a href="catalogo.html">Catalogo</a>
+            <span>&rsaquo;</span>
+            <span>Compra</span>
+        </div>
+    </div>
+</div>
+
+<section class="py-5" style="background:#f4f4f8;">
+    <div class="container">
+        <form id="formCompra" novalidate>
+            <div class="row g-4">
+
+                <!-- COLUMNA IZQUIERDA -->
+                <div class="col-lg-8">
+
+                    <!-- Resumen del carrito (viene de catalogo.html via localStorage) -->
+                    <div class="card border-0 shadow-sm p-4 mb-4">
+                        <h4 class="mb-3" style="color:#c9a84c;">
+                            <i class="bi bi-cart-check-fill me-2"></i>
+                            Tu Pedido
+                            <span id="resumenCantidad" style="font-size:.85rem;color:#aaa;font-weight:400;margin-left:.5rem;"></span>
+                        </h4>
+                        <!-- Items renderizados desde localStorage por cargarCarrito() -->
+                        <div id="listaResumen"></div>
+                        <div class="text-end mt-3">
+                            <a href="catalogo.html" style="font-size:.82rem;color:#c9a84c;">
+                                <i class="bi bi-arrow-left me-1"></i>Modificar carrito
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Datos personales -->
+                    <div class="card border-0 shadow-sm p-4 mb-4">
+                        <h4 class="mb-4" style="color:#c9a84c;">
+                            <i class="bi bi-person-badge-fill me-2"></i>Datos Personales
+                        </h4>
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold" for="compraNombre">Nombre Completo *</label>
+                                <input type="text" id="compraNombre" class="form-control"
+                                       placeholder="Ej: Juan Perez" minlength="3" required>
+                                <span class="v-msg" id="vNombre"></span>
+                            </div>
+
+                            <!-- RUT con validacion por algoritmo modulo 11 -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold" for="compraRUT">RUT *</label>
+                                <input type="text" id="compraRUT" class="form-control"
+                                       placeholder="Ej: 12345678-9" required>
+                                <span class="v-msg" id="vRUT"></span>
+                                <small class="text-muted" style="font-size:.73rem;">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Se valida el formato y el digito verificador oficial.
+                                </small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold" for="compraEmail">Correo Electronico *</label>
+                                <input type="email" id="compraEmail" class="form-control"
+                                       placeholder="correo@ejemplo.com" required>
+                                <span class="v-msg" id="vEmail"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold" for="compraTelefono">
+                                    Telefono <span style="font-weight:400;color:#aaa;">(opcional)</span>
+                                </label>
+                                <input type="tel" id="compraTelefono" class="form-control"
+                                       placeholder="+56 9 1234 5678">
+                                <span class="v-msg" id="vTelefono"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold" for="compraRegion">Region de Envio *</label>
+                                <select id="compraRegion" class="form-select" required>
+                                    <option value="">-- Selecciona tu region --</option>
+                                    <option value="XV">XV - Arica y Parinacota</option>
+                                    <option value="I">I - Tarapaca</option>
+                                    <option value="II">II - Antofagasta</option>
+                                    <option value="III">III - Atacama</option>
+                                    <option value="IV">IV - Coquimbo</option>
+                                    <option value="V">V - Valparaiso</option>
+                                    <option value="RM">RM - Metropolitana</option>
+                                    <option value="VI">VI - O'Higgins</option>
+                                    <option value="VII">VII - Maule</option>
+                                    <option value="VIII">VIII - Biobio</option>
+                                    <option value="IX">IX - La Araucania</option>
+                                    <option value="XIV">XIV - Los Rios</option>
+                                    <option value="X">X - Los Lagos</option>
+                                    <option value="XI">XI - Aysen</option>
+                                    <option value="XII">XII - Magallanes</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Metodo de pago (radio buttons) -->
+                    <div class="card border-0 shadow-sm p-4">
+                        <h4 class="mb-3" style="color:#c9a84c;">
+                            <i class="bi bi-credit-card-fill me-2"></i>Metodo de Pago *
+                        </h4>
+                        <div class="row g-2">
+                            <div class="col-sm-6 col-md-3">
+                                <label class="d-flex align-items-center gap-2 p-3 rounded border" style="cursor:pointer;transition:.2s;"
+                                       onmouseover="this.style.borderColor='#c9a84c'"
+                                       onmouseout="this.style.borderColor=''">
+                                    <input type="radio" name="metodoPago" value="debito" class="form-check-input mt-0" required>
+                                    <span style="font-size:.88rem;">&#128179; Debito</span>
+                                </label>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <label class="d-flex align-items-center gap-2 p-3 rounded border" style="cursor:pointer;transition:.2s;"
+                                       onmouseover="this.style.borderColor='#c9a84c'"
+                                       onmouseout="this.style.borderColor=''">
+                                    <input type="radio" name="metodoPago" value="credito" class="form-check-input mt-0">
+                                    <span style="font-size:.88rem;">&#128179; Credito</span>
+                                </label>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <label class="d-flex align-items-center gap-2 p-3 rounded border" style="cursor:pointer;transition:.2s;"
+                                       onmouseover="this.style.borderColor='#c9a84c'"
+                                       onmouseout="this.style.borderColor=''">
+                                    <input type="radio" name="metodoPago" value="transferencia" class="form-check-input mt-0">
+                                    <span style="font-size:.88rem;">&#127960; Transferencia</span>
+                                </label>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <label class="d-flex align-items-center gap-2 p-3 rounded border" style="cursor:pointer;transition:.2s;"
+                                       onmouseover="this.style.borderColor='#c9a84c'"
+                                       onmouseout="this.style.borderColor=''">
+                                    <input type="radio" name="metodoPago" value="webpay" class="form-check-input mt-0">
+                                    <span style="font-size:.88rem;">&#127760; Webpay</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span class="v-msg mt-2" id="vMetodoPago"></span>
+                    </div>
+
+                </div><!-- /col-lg-8 -->
+
+                <!-- COLUMNA DERECHA: totales -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm p-4" style="position:sticky;top:80px;">
+                        <h4 class="mb-3" style="color:#c9a84c;">
+                            <i class="bi bi-receipt me-2"></i>Resumen
+                        </h4>
+
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-muted">Subtotal</span>
+                            <span id="resumenSubtotal" class="fw-bold">$ 0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-muted">Descuento</span>
+                            <span id="resumenDescuento" style="color:#198754;font-weight:700;">- $ 0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-muted">Envio</span>
+                            <span style="color:#198754;font-weight:600;">Gratis</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fw-bold">Total</span>
+                            <span id="resumenTotal" style="font-size:1.2rem;font-weight:800;color:#c9a84c;">$ 0</span>
+                        </div>
+
+                        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:.7rem;font-size:.78rem;margin-bottom:1rem;">
+                            Sobre $150.000 &#8594; 5% desc.<br>
+                            Sobre $300.000 &#8594; 10% desc.
+                        </div>
+
+                        <!-- Terminos y condiciones -->
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="aceptaTerminos">
+                            <label class="form-check-label small" for="aceptaTerminos">
+                                Acepto los <a href="terminos y condiciones.html" target="_blank">terminos y condiciones</a>
+                            </label>
+                            <span class="v-msg d-block" id="vTerminos"></span>
+                        </div>
+
+                        <button type="submit" class="btn w-100 fw-bold"
+                                style="background:#c9a84c;color:#000;border-radius:8px;padding:.75rem;font-size:.95rem;">
+                            <i class="bi bi-bag-check-fill me-2"></i>CONFIRMAR COMPRA
+                        </button>
+
+                        <div id="compraAlerta"></div>
+
+                        <a href="catalogo.html" class="d-block text-center mt-2"
+                           style="font-size:.82rem;color:#c9a84c;">
+                            <i class="bi bi-arrow-left me-1"></i>Seguir comprando
+                        </a>
+                    </div>
+                </div>
+
+            </div><!-- /row -->
+        </form>
+    </div>
+</section>
+
+<footer class="footer mt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="footer-brand">MelodiaStore</div>
+                <p class="footer-desc">La tienda de instrumentos musicales mas completa de Chile desde 2016.</p>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Tienda</div>
+                <a href="Catalogo.html" class="footer-link">Guitarras/ukeleles</a>
+                <a href="Catalogo.html" class="footer-link">Teclados</a>
+                <a href="Catalogo.html" class="footer-link">Tambores</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Empresa</div>
+                <a href="empresa.html" class="footer-link">Quienes Somos</a>
+                <a href="Contacto.html" class="footer-link">Contactanos</a>
+                <a href="terminos y condiciones.html" class="footer-link">Terminos</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Redes</div>
+                <a href="#" class="footer-link">Twitter / X</a>
+                <a href="#" class="footer-link">Instagram</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Contacto</div>
+                <p class="footer-desc">Chile</p>
+                <p class="footer-desc">+56 9 1234 5678</p>
+                <p class="footer-desc">informacion@melodiastore.cl</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            2024 MelodiaStore. Todos los derechos reservados. |
+            <a href="terminos y condiciones.html">Terminos y Condiciones</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+/* ================================================================
+   COMPRA.JS  -  Checkout con RUT validado por algoritmo oficial
+   ================================================================ */
+
+/* ---- 1. LEER Y RENDERIZAR EL CARRITO DESDE localStorage ---- */
+
+/**
+ * Lee el carrito guardado por catalogo.html y lo pinta en pantalla.
+ * Tambien calcula y muestra el total del pedido.
+ */
+function cargarCarrito() {
+    var carrito  = JSON.parse(localStorage.getItem('melodiaCarrito')) || [];
+    var lista    = document.getElementById('listaResumen');
+    var totalEl  = document.getElementById('resumenTotal');
+    var subEl    = document.getElementById('resumenSubtotal');
+    var cantEl   = document.getElementById('resumenCantidad');
+
+    if (carrito.length === 0) {
+        lista.innerHTML =
+            '<div class="carrito-vacio">' +
+              '<i class="bi bi-cart-x"></i>' +
+              '<p>No hay productos en tu carrito.</p>' +
+              '<a href="catalogo.html" class="btn-gold" style="display:inline-block;margin-top:.5rem;">' +
+                '<i class="bi bi-arrow-left me-1"></i>Ir al Catalogo' +
+              '</a>' +
+            '</div>';
+        if (totalEl) totalEl.textContent = '$ 0';
+        if (subEl)   subEl.textContent   = '$ 0';
+        if (cantEl)  cantEl.textContent  = '0 productos';
+        return;
+    }
+
+    var total = 0;
+    var html  = '';
+
+    /* Recorre el array del carrito con forEach */
+    carrito.forEach(function(item) {
+        var subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        html +=
+            '<div class="resumen-item">' +
+              '<img src="' + item.imagen + '" alt="' + item.nombre +
+                   '" onerror="this.src=\'https://via.placeholder.com/46x46?text=Sin+imagen\'">' +
+              '<div class="resumen-item-info">' +
+                '<div class="resumen-item-nombre">' + item.nombre + '</div>' +
+                '<div class="resumen-item-qty">x' + item.cantidad + '</div>' +
+              '</div>' +
+              '<span class="resumen-item-precio">$ ' + subtotal.toLocaleString('es-CL') + '</span>' +
+            '</div>';
+    });
+
+    lista.innerHTML = html;
+
+    var descuento = calcularDescuento(total);
+    var totalFinal = total - descuento;
+
+    if (subEl)   subEl.textContent  = '$ ' + total.toLocaleString('es-CL');
+    if (totalEl) totalEl.textContent = '$ ' + totalFinal.toLocaleString('es-CL');
+    document.getElementById('resumenDescuento').textContent = '- $ ' + descuento.toLocaleString('es-CL');
+
+    var n = carrito.reduce(function(s, c) { return s + c.cantidad; }, 0);
+    if (cantEl) cantEl.textContent = n + (n === 1 ? ' producto' : ' productos');
+}
+
+/**
+ * Calcula el descuento automatico segun el total:
+ * >= $300.000 -> 10%  |  >= $150.000 -> 5%  |  resto -> 0
+ */
+function calcularDescuento(total) {
+    if (total >= 300000) return Math.round(total * 0.10);
+    if (total >= 150000) return Math.round(total * 0.05);
+    return 0;
+}
+
+/* ---- 2. VALIDACION DE RUT (algoritmo oficial chileno) ---- */
+
+/**
+ * Valida el RUT chileno usando el algoritmo del digito verificador.
+ * Acepta formatos: 12345678-9  |  123456789  |  12.345.678-9
+ * Paso 1: limpia el string.
+ * Paso 2: separa cuerpo y digito verificador.
+ * Paso 3: aplica el algoritmo modulo 11.
+ * Paso 4: compara el DV calculado con el ingresado.
+ */
+function validarRutAlgoritmo(rut) {
+    /* Limpia puntos, guiones y espacios, convierte a minuscula */
+    rut = rut.replace(/\./g, '').replace(/-/g, '').replace(/\s/g, '').toLowerCase();
+
+    /* Largo minimo 8 (7 digitos + 1 DV), maximo 9 */
+    if (rut.length < 8 || rut.length > 9) return false;
+
+    /* Verifica que solo contenga digitos y al final solo digito o k */
+    if (!/^[0-9]{7,8}[0-9k]$/.test(rut)) return false;
+
+    var cuerpo = rut.slice(0, -1);          /* ej: "12345678" */
+    var dvIngresado = rut.slice(-1);        /* ej: "9" o "k"  */
+
+    /* Algoritmo modulo 11: multiplica de atras hacia adelante
+       con la secuencia ciclica 2,3,4,5,6,7 y acumula la suma */
+    var suma      = 0;
+    var multiplo  = 2;
+
+    for (var i = cuerpo.length - 1; i >= 0; i--) {
+        suma += parseInt(cuerpo[i]) * multiplo;
+        multiplo = (multiplo < 7) ? multiplo + 1 : 2;
+    }
+
+    /* Calcula el DV esperado */
+    var resto = suma % 11;
+    var dvCalculado;
+    if      (resto === 0) dvCalculado = '0';
+    else if (resto === 1) dvCalculado = 'k';
+    else                  dvCalculado = String(11 - resto);
+
+    return dvIngresado === dvCalculado;
+}
+
+/* ---- 3. FUNCIONES DE VALIDACION POR CAMPO ---- */
+
+/**
+ * Aplica clase visual y muestra/oculta el mensaje de validacion.
+ * campo:     elemento del DOM
+ * msgId:     id del <span> de mensaje
+ * condicion: true = valido, false = invalido
+ * mensaje:   texto de error
+ */
+function validarCampo(campo, msgId, condicion, mensaje) {
+    var span = document.getElementById(msgId);
+    campo.classList.remove('campo-ok', 'campo-mal');
+    if (condicion) {
+        campo.classList.add('campo-ok');
+        if (span) { span.textContent = ''; span.className = 'v-msg'; }
+        return true;
+    }
+    campo.classList.add('campo-mal');
+    if (span) { span.textContent = mensaje; span.className = 'v-msg v-error'; }
+    return false;
+}
+
+function validarNombre() {
+    var c = document.getElementById('compraNombre');
+    return validarCampo(c, 'vNombre', c.value.trim().length >= 3, 'Minimo 3 caracteres.');
+}
+
+/**
+ * Valida el RUT usando el algoritmo oficial (no solo el formato).
+ */
+function validarRUT() {
+    var c = document.getElementById('compraRUT');
+    var rut = c.value.trim();
+    var formatoOk = /^[0-9]{7,8}-[0-9kK]$/.test(rut);
+    var algorOk   = formatoOk && validarRutAlgoritmo(rut);
+
+    if (!formatoOk) {
+        return validarCampo(c, 'vRUT', false, 'Formato invalido. Usa: 12345678-9');
+    }
+    return validarCampo(c, 'vRUT', algorOk, 'RUT invalido. Verifica el digito verificador.');
+}
+
+function validarEmail() {
+    var c = document.getElementById('compraEmail');
+    return validarCampo(c, 'vEmail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim()), 'Ingresa un correo valido.');
+}
+
+function validarTelefono() {
+    var c = document.getElementById('compraTelefono');
+    /* opcional: si vacio es valido */
+    if (!c.value.trim()) { c.classList.remove('campo-ok','campo-mal'); return true; }
+    return validarCampo(c, 'vTelefono', /^[+0-9\s\-()]{7,15}$/.test(c.value.trim()), 'Telefono invalido.');
+}
+
+function validarMetodoPago() {
+    var radios   = document.querySelectorAll('input[name="metodoPago"]');
+    var ok       = Array.from(radios).some(function(r) { return r.checked; });
+    var span     = document.getElementById('vMetodoPago');
+    if (span) {
+        span.textContent = ok ? '' : 'Selecciona un metodo de pago.';
+        span.className   = ok ? 'v-msg' : 'v-msg v-error';
+    }
+    return ok;
+}
+
+function validarTerminos() {
+    var chk  = document.getElementById('aceptaTerminos');
+    var span = document.getElementById('vTerminos');
+    var ok   = chk && chk.checked;
+    if (span) {
+        span.textContent = ok ? '' : 'Debes aceptar los terminos.';
+        span.className   = ok ? 'v-msg' : 'v-msg v-error';
+    }
+    return ok;
+}
+
+/* ---- 4. SUBMIT DEL FORMULARIO ---- */
+
+/**
+ * Valida todos los campos y, si todo es correcto, muestra
+ * el mensaje de exito y limpia el carrito de localStorage.
+ */
+function procesarCompra(e) {
+    e.preventDefault();
+
+    var carrito = JSON.parse(localStorage.getItem('melodiaCarrito')) || [];
+    var alertaEl = document.getElementById('compraAlerta');
+
+    /* Verifica que el carrito no este vacio */
+    if (carrito.length === 0) {
+        alertaEl.innerHTML =
+            '<div class="alert alert-warning mt-3">' +
+              '<i class="bi bi-exclamation-triangle-fill me-2"></i>' +
+              'Tu carrito esta vacio. <a href="catalogo.html">Vuelve al catalogo</a> para agregar productos.' +
+            '</div>';
+        return;
+    }
+
+    /* Ejecuta todas las validaciones */
+    var v1 = validarNombre();
+    var v2 = validarRUT();
+    var v3 = validarEmail();
+    var v4 = validarTelefono();
+    var v5 = validarMetodoPago();
+    var v6 = validarTerminos();
+
+    if (v1 && v2 && v3 && v4 && v5 && v6) {
+        /* Exito: muestra confirmacion y limpia el carrito */
+        alertaEl.innerHTML =
+            '<div class="alert alert-success mt-3">' +
+              '<i class="bi bi-check-circle-fill me-2"></i>' +
+              'Compra realizada con exito. Recibiras un correo de confirmacion pronto.' +
+            '</div>';
+        localStorage.removeItem('melodiaCarrito');
+        /* Reinicia el formulario despues de 3 segundos */
+        setTimeout(function() {
+            document.getElementById('formCompra').reset();
+            cargarCarrito();
+            alertaEl.innerHTML = '';
+        }, 3000);
+    } else {
+        alertaEl.innerHTML =
+            '<div class="alert alert-danger mt-3">' +
+              '<i class="bi bi-x-circle-fill me-2"></i>' +
+              'Por favor corrige los campos marcados.' +
+            '</div>';
+    }
+}
+
+/* ---- 5. INICIALIZACION ---- */
+
+document.addEventListener('DOMContentLoaded', function() {
+    cargarCarrito();
+
+    document.getElementById('formCompra').addEventListener('submit', procesarCompra);
+
+    /* Validacion en tiempo real al salir de cada campo (blur) */
+    document.getElementById('compraNombre').addEventListener('blur',    validarNombre);
+    document.getElementById('compraRUT').addEventListener('blur',       validarRUT);
+    document.getElementById('compraEmail').addEventListener('blur',     validarEmail);
+    document.getElementById('compraTelefono').addEventListener('blur',  validarTelefono);
+    document.querySelectorAll('input[name="metodoPago"]').forEach(function(r) {
+        r.addEventListener('change', validarMetodoPago);
+    });
+});
+
+</script>
+</body>
+</html>

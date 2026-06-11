@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melodia Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="Index.html">Melodia store &#127925;</a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#myNavbar"
+            aria-controls="myNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catalogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="Compra.html">Compra</a></li>
+        <li class="nav-item"><a class="nav-link" href="empresa.html">Quienes somos</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacta con nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="terminos y condiciones.html">Terminos y condiciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="Mindicador.html">Funciones varias</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="Compra.html">
+            <i class="bi bi-bag-fill me-1"></i>Comprar
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-banner">
+  <div class="container text-center">
+    <h1 class="hero-title">Melodia Store</h1>
+    <p class="hero-subtitle">Donde la musica cobra vida</p>
+  </div>
+</div>
+
+<!-- Izquierda -->
+<div class="container-fluid text-center mt-3">
+  <div class="row">
+    <div class="col-sm-2 sidenav">
+      <p>Ultimos productos vendidos:</p>
+      <p>Guitarra</p>
+      <img src="Imagenes/Guitarra-unsplash.jpg" class="img-fluid mb-2" width="100" alt="Guitarra">
+      <p>Tambor</p>
+      <img src="Imagenes/Tambor-unsplash.jpg" class="img-fluid mb-3" width="150" alt="Tambor">
+    </div>
+<!-- Centro -->
+    <div class="col-sm-8 text-center">
+      <h1>Bienvenido a Melodia Store!</h1>
+      <p>Tu Musica<br><span class="accent">tu instrumento</span><br>tus decisiones!</p>
+      <hr>
+      <h3>Hay descuentos disponibles en tu area!</h3>
+      <p>Al comprar ingresa el cupon <strong>MELODIA26</strong> para un descuento del 20%.</p>
+      <img src="Imagenes/banda musical-unsplash.jpg" class="img-fluid rounded my-3" alt="Banda musical">
+    </div>
+<!-- Derecha -->
+    <div class="col-sm-2 sidenav">
+      <div class="p-2">
+        <p>Area publicitaria.</p>
+        <p style="font-size:.75rem;color:#888;">Clic para ampliar</p>
+        <img id="imgAnuncio"
+             src=""
+             class="img-fluid mb-2"
+             alt=""
+             data-bs-toggle="modal"
+             data-bs-target="#modalAnuncio"
+             style="cursor:pointer; border-radius:8px; transition:transform .2s;"
+             onmouseover="this.style.transform='scale(1.03)'"
+             onmouseout="this.style.transform='scale(1)'">
+        <img id="Diagramas"
+            src=""
+           class="img-fluid mb-2"
+            alt=""
+            data-bs-toggle="modal"
+            data-bs-target="#Diagramas1"
+            style="cursor:pointer; border-radius:8px;">
+      </div>
+    </div>
+ 
+  </div>
+</div>
+
+<div class="modal fade" id="modalAnuncio" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content bg-dark border-0">
+      <div class="modal-body p-1 text-center position-relative">
+        <button type="button"
+                class="btn-close btn-close-white position-absolute top-0 end-0 m-2 z-3"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"></button>
+        <!-- Anuncios-->
+        <img id="imgAnuncioModal"
+             src=""
+             class="img-fluid"
+             style="max-height:90vh; border-radius:6px;"
+             alt="Anuncio ampliado">
+      </div>
+    </div>
+  </div>
+</div>
+        <!-- Diagramas-->
+<div class="modal fade" id="Diagramas1" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content bg-dark border-0">
+      <div class="modal-body p-1 text-center position-relative">
+        <button class="btn-close btn-close-white position-absolute top-0 end-0 m-2"
+                data-bs-dismiss="modal"></button>
+        <img id="DiagramasModal" src="" class="img-fluid" style="max-height:90vh;">
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ 
+<script>
+  var anuncios = ['Imagenes/Anuncio1-unsplash.jpg', 'Imagenes/Anuncio2.jpg'];
+  var i = (+localStorage.getItem('anuncioIdx') + 1) % anuncios.length;
+  localStorage.setItem('anuncioIdx', i);
+  document.getElementById('imgAnuncio').src = document.getElementById('imgAnuncioModal').src = anuncios[i];
+
+  var Diagramas = ['Imagenes/Diagrama de caso de uso.png', 'Imagenes/Diagrama de clases.png'];
+  var j = (+localStorage.getItem('DiagramasIdx') + 1) % Diagramas.length;
+  localStorage.setItem('DiagramasIdx', j);
+  document.getElementById('Diagramas').src = document.getElementById('DiagramasModal').src = Diagramas[j];
+</script>
+
+<footer class="footer mt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="footer-brand">MelodiaStore</div>
+                <p class="footer-desc">La tienda de instrumentos musicales mas completa de Chile desde 2016.</p>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Tienda</div>
+                <a href="Catalogo.html" class="footer-link">Guitarras/ukeleles</a>
+                <a href="Catalogo.html" class="footer-link">Teclados</a>
+                <a href="Catalogo.html" class="footer-link">Tambores</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Empresa</div>
+                <a href="empresa.html" class="footer-link">Quienes Somos</a>
+                <a href="Contacto.html" class="footer-link">Contactanos</a>
+                <a href="terminos y condiciones.html" class="footer-link">Terminos</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Redes</div>
+                <a href="#" class="footer-link">Twitter / X</a>
+                <a href="#" class="footer-link">Instagram</a>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="footer-heading">Contacto</div>
+                <p class="footer-desc">Chile</p>
+                <p class="footer-desc">+56 9 1234 5678</p>
+                <p class="footer-desc">informacion@melodiastore.cl</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            2024 MelodiaStore. Todos los derechos reservados. |
+            <a href="terminos y condiciones.html">Terminos y Condiciones</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

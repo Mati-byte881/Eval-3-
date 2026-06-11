@@ -1,0 +1,982 @@
+/* =====================================================
+   MELODIA STORE — Hoja de Estilos Principal
+   style.css
+   =====================================================
+
+   INDICE DE SECCIONES
+   ---------------------------------------------------
+   01. Variables globales
+   02. Base y tipografia
+   03. Navegacion  (todas las paginas)
+   04. Banner Hero (Index.html)
+   05. Page Hero   (cabeceras interiores)
+   06. Etiquetas y titulos de seccion (comunes)
+   07. Formularios comunes
+   08. Botones
+   09. Barra lateral y contenido (Index.html)
+   10. Footer (todas las paginas)
+   11. Validaciones compartidas (Catalogo + Compra)
+   12. Catalogo — Tarjetas de producto
+   13. Catalogo — Panel CRUD
+   14. Catalogo — Mini Carrito
+   15. Catalogo — Toast de notificacion
+   16. Compra   — Resumen de pedido
+   17. Compra   — Estado carrito vacio
+   18. Terminos y Condiciones
+   19. Responsivo
+   ===================================================== */
+
+
+/* =====================================================
+   01. VARIABLES GLOBALES
+   ===================================================== */
+:root {
+    --color-gold:       #c9a84c;
+    --color-gold-hover: #a68a3d;
+    --color-gold-light: #e8c76b;
+    --color-dark:       #1a1a1a;
+    --color-text:       #2d3436;
+    --color-muted:      #636e72;
+    --color-success:    #198754;
+    --color-danger:     #dc3545;
+    --color-bg-light:   #f8f9fa;
+    --color-bg-page:    #f4f4f8;
+    --radius:           12px;
+    --transition:       all 0.3s ease;
+    --shadow-card:      0 2px 15px rgba(0,0,0,0.08);
+    --shadow-hover:     0 8px 25px rgba(0,0,0,0.14);
+}
+
+
+/* =====================================================
+   02. BASE Y TIPOGRAFIA
+   ===================================================== */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--color-dark);
+    line-height: 1.6;
+    background-color: #ffffff;
+}
+
+
+/* =====================================================
+   03. NAVEGACION  (todas las paginas)
+   ===================================================== */
+.navbar {
+    background-color: var(--color-dark) !important;
+    border: none;
+    border-radius: 0;
+    margin-bottom: 0;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    color: var(--color-gold) !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.nav.navbar-nav a {
+    color: #ffffff !important;
+    transition: color 0.3s;
+}
+
+.nav.navbar-nav a:hover {
+    color: var(--color-gold) !important;
+}
+
+
+/* =====================================================
+   04. BANNER HERO  (Index.html)
+   ===================================================== */
+.hero-banner {
+    background-image:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white !important;
+    padding: 100px 25px;
+    margin-bottom: 0;
+    border-radius: 0 !important;
+}
+
+.hero-title {
+    font-size: 60px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.hero-subtitle {
+    font-size: 24px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.accent {
+    color: #f0ad4e;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   05. PAGE HERO  (cabeceras interiores — todas las paginas)
+   ===================================================== */
+.page-hero {
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1514466750355-72ac2a5976b0?auto=format&fit=crop&w=1350&q=80')
+        center/cover;
+    padding: 80px 0;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.page-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.breadcrumb-custom a {
+    color: var(--color-gold);
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.breadcrumb-custom span {
+    margin: 0 5px;
+    color: #ccc;
+}
+
+
+/* =====================================================
+   06. ETIQUETAS Y TITULOS DE SECCION  (comunes)
+   ===================================================== */
+.section-label {
+    color: var(--color-gold);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    display: block;
+}
+
+.section-title {
+    font-weight: 800;
+    color: var(--color-text);
+    margin-top: 0.5rem;
+}
+
+.section-divider {
+    width: 60px;
+    height: 4px;
+    background-color: var(--color-gold);
+    margin: 1.5rem 0;
+    border-radius: 2px;
+}
+
+.section-divider.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =====================================================
+   07. FORMULARIOS COMUNES
+   ===================================================== */
+.form-control-custom,
+.form-select-custom {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: white;
+    transition: var(--transition);
+    font-size: 0.92rem;
+}
+
+.form-control-custom:focus,
+.form-select-custom:focus {
+    border-color: var(--color-gold);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+}
+
+.form-label-custom {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 1.5rem;
+    padding: 15px;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+}
+
+.contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(201,168,76,0.1);
+    color: var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+.map-placeholder {
+    background: #e9ecef;
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    border: 2px dashed #ced4da;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* =====================================================
+   08. BOTONES
+   ===================================================== */
+.btn-gold {
+    background-color: var(--color-gold);
+    color: white !important;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-gold:hover {
+    background-color: var(--color-gold-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(201,168,76,0.4);
+}
+
+.btn-outline-gold {
+    border: 2px solid var(--color-gold);
+    color: var(--color-gold) !important;
+    padding: 10px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-outline-gold:hover {
+    background-color: var(--color-gold);
+    color: white !important;
+}
+
+
+/* =====================================================
+   09. BARRA LATERAL Y CONTENIDO  (Index.html)
+   ===================================================== */
+.sidenav {
+    background-color: #f1f1f1;
+    padding-top: 20px;
+    height: 100%;
+}
+
+.row.content { height: 450px; }
+
+@media screen and (max-width: 767px) {
+    .sidenav { height: auto; padding: 15px; }
+    .row.content { height: auto; }
+}
+
+
+/* =====================================================
+   10. FOOTER  (todas las paginas)
+   ===================================================== */
+.footer {
+    background: #06060e;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 0 1.5rem;
+    color: white;
+}
+
+.footer-brand {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--color-gold);
+    margin-bottom: 0.8rem;
+}
+
+.footer-desc {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+}
+
+.footer-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 1.2rem;
+}
+
+.footer-link {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.6rem;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--color-gold);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+
+/* =====================================================
+   11. VALIDACIONES COMPARTIDAS  (Catalogo + Compra)
+   ===================================================== */
+
+/* Campo valido */
+.campo-ok {
+    border-color: var(--color-success) !important;
+    box-shadow: 0 0 0 .2rem rgba(25,135,84,.15) !important;
+}
+
+/* Campo invalido */
+.campo-mal {
+    border-color: var(--color-danger) !important;
+    box-shadow: 0 0 0 .2rem rgba(220,53,69,.15) !important;
+}
+
+/* Contenedor del mensaje de validacion */
+.v-msg {
+    font-size: 0.76rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Texto de validacion exitosa */
+.v-ok    { color: var(--color-success); }
+
+/* Texto de validacion con error */
+.v-error { color: var(--color-danger); }
+
+
+/* =====================================================
+   12. CATALOGO — TARJETAS DE PRODUCTO  (catalogo.html)
+   ===================================================== */
+.prod-card {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform .3s, box-shadow .3s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.prod-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.prod-img-wrap {
+    height: 190px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.prod-card:hover .prod-img-wrap img {
+    transform: scale(1.05);
+}
+
+.prod-body {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-cat {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: rgba(201,168,76,0.12);
+    color: var(--color-gold);
+    padding: .2rem .6rem;
+    border-radius: 20px;
+    margin-bottom: .5rem;
+}
+
+.prod-nombre {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: .3rem;
+}
+
+.prod-desc {
+    font-size: 0.82rem;
+    color: #777;
+    flex: 1;
+    margin-bottom: .8rem;
+}
+
+.prod-precio {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-gold);
+}
+
+/* Boton "Agregar al carrito" dentro de la tarjeta */
+.btn-agregar {
+    background: var(--color-gold);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: .35rem .8rem;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.btn-agregar:hover {
+    background: var(--color-gold-hover);
+    transform: scale(1.04);
+}
+
+/* Botones de editar y eliminar dentro de la tarjeta */
+.crud-btns {
+    display: flex;
+    gap: .5rem;
+    margin-top: .6rem;
+    padding-top: .6rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn-edit,
+.btn-del {
+    flex: 1;
+    border: none;
+    border-radius: 6px;
+    padding: .3rem;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn-edit { background: #e8f4fd; color: #0d6efd; }
+.btn-edit:hover { background: #0d6efd; color: #fff; }
+
+.btn-del  { background: #fde8e8; color: #dc3545; }
+.btn-del:hover  { background: #dc3545; color: #fff; }
+
+
+/* =====================================================
+   13. CATALOGO — PANEL CRUD  (catalogo.html)
+   ===================================================== */
+.crud-panel {
+    background: #fff;
+    border-radius: var(--radius);
+    border-left: 5px solid var(--color-gold);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-card);
+    animation: slideDown .3s ease;
+}
+
+.crud-panel h5 {
+    color: var(--color-gold);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* =====================================================
+   14. CATALOGO — MINI CARRITO  (catalogo.html)
+   ===================================================== */
+.mini-cart {
+    background: #1a1a2e;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 14px;
+    padding: 1.3rem;
+    position: sticky;
+    top: 80px;
+    color: #e8e4dc;
+}
+
+.mini-cart h5 {
+    color: var(--color-gold);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cart-item-mini {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: .84rem;
+}
+
+.cart-item-mini img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.cart-item-info   { flex: 1; min-width: 0; }
+.cart-item-nombre { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-sub    { font-size: .76rem; color: var(--color-gold); }
+
+/* Controles de cantidad (+/-) */
+.qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+}
+
+.qty-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent;
+    color: var(--color-gold);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s;
+}
+
+.qty-btn:hover { background: var(--color-gold); color: #000; }
+
+.qty-num {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Boton para quitar un item del carrito */
+.btn-remove-item {
+    background: transparent;
+    border: none;
+    color: #e05757;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0 .2rem;
+    line-height: 1;
+}
+
+/* Estado carrito vacio en catalogo */
+.cart-empty {
+    text-align: center;
+    padding: 2rem 0;
+    color: #888;
+}
+
+.cart-empty i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: .5rem;
+    opacity: .4;
+}
+
+/* Linea de total */
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .7rem 0;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    margin-top: .5rem;
+}
+
+.cart-total-label { font-size: .83rem; color: #aaa; }
+.cart-total-val   { font-size: 1.25rem; font-weight: 800; color: var(--color-gold); }
+
+/* Boton ir a pagar */
+.btn-pagar {
+    width: 100%;
+    background: var(--color-gold);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: .75rem;
+    font-weight: 800;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+    margin-top: .8rem;
+}
+
+.btn-pagar:hover    { background: var(--color-gold-light); transform: translateY(-2px); }
+.btn-pagar:disabled { background: #555; color: #888; cursor: not-allowed; transform: none; }
+
+/* Boton vaciar carrito */
+.btn-vaciar {
+    width: 100%;
+    background: transparent;
+    color: #e05757;
+    border: 1px solid rgba(224,87,87,0.35);
+    border-radius: 8px;
+    padding: .45rem;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: .4rem;
+    transition: var(--transition);
+}
+
+.btn-vaciar:hover { background: rgba(224,87,87,0.1); }
+
+
+/* =====================================================
+   15. CATALOGO — TOAST DE NOTIFICACION  (catalogo.html)
+   ===================================================== */
+.toast-notif {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #1a1a2e;
+    border: 1px solid var(--color-gold);
+    color: #e8e4dc;
+    border-radius: 10px;
+    padding: .7rem 1.2rem;
+    font-size: .88rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+}
+
+.toast-notif.show {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =====================================================
+   16. COMPRA — RESUMEN DE PEDIDO  (Compra.html)
+   ===================================================== */
+.resumen-item {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .65rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: .88rem;
+}
+
+.resumen-item img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.resumen-item-info    { flex: 1; }
+.resumen-item-nombre  { font-weight: 600; color: #1a1a1a; display: block; }
+.resumen-item-qty     { font-size: .78rem; color: #888; display: block; }
+.resumen-item-precio  { font-weight: 700; color: var(--color-gold); white-space: nowrap; }
+
+
+/* =====================================================
+   17. COMPRA — ESTADO CARRITO VACIO  (Compra.html)
+   ===================================================== */
+.carrito-vacio {
+    text-align: center;
+    padding: 2rem;
+    border: 2px dashed #ddd;
+    border-radius: var(--radius);
+    color: #999;
+}
+
+.carrito-vacio i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: .5rem;
+    opacity: .4;
+}
+
+
+/* =====================================================
+   18. TERMINOS Y CONDICIONES  (terminos y condiciones.html)
+   ===================================================== */
+.terms-section {
+    background: var(--color-bg-light);
+    padding: 30px;
+    border-radius: var(--radius);
+    margin-bottom: 30px;
+    border-left: 5px solid var(--color-gold);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.terms-section:hover { transform: translateY(-5px); }
+
+.terms-section h4 {
+    color: var(--color-dark);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+}
+
+.terms-section h4 i { color: var(--color-gold); }
+
+.terms-section p,
+.terms-section li {
+    color: var(--color-muted);
+    font-size: 1.05rem;
+}
+
+.terms-section ul li { margin-bottom: 10px; }
+
+
+/* =====================================================
+   19. RESPONSIVO
+   ===================================================== */
+@media screen and (max-width: 991px) {
+    .mini-cart { position: static; }
+}
+
+@media screen and (max-width: 767px) {
+    .hero-title { font-size: 2.2rem; }
+    .page-hero h1 { font-size: 2rem; }
+    .sidenav { height: auto; padding: 15px; }
+    .row.content { height: auto; }
+}
+
+/* =====================================================
+   20. MINDICADOR — Indicadores financieros (mindicador.html)
+   ===================================================== */
+
+/* Tarjeta de valor actual (UF / UTM / Euro) */
+.indicador-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    border-top: 4px solid var(--color-gold);
+    transition: transform .3s, box-shadow .3s;
+    height: 100%;
+}
+.indicador-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+.indicador-icono    { font-size: 2rem; margin-bottom: .5rem; }
+.indicador-nombre   { font-size: 1.1rem; font-weight: 800; color: #1a1a1a; margin-bottom: .15rem; }
+.indicador-desc     { font-size: .78rem; color: var(--color-muted); margin-bottom: .8rem; }
+.indicador-valor    { font-size: 1.6rem; font-weight: 900; color: var(--color-gold); line-height: 1.2; }
+.indicador-fecha    { font-size: .72rem; color: #aaa; margin-top: .4rem; }
+
+/* Estado de carga animado */
+@keyframes pulso {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: .35; }
+}
+.cargando { animation: pulso 1.2s ease-in-out infinite; color: #bbb; font-size: 1rem; }
+
+/* Tarjeta de conversor */
+.converter-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.converter-header {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding-bottom: .8rem;
+    border-bottom: 2px solid rgba(201,168,76,0.2);
+}
+.converter-header .conv-icon { font-size: 1.6rem; }
+.converter-header h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+/* Grupo de conversion (label + input + boton) */
+.converter-group { display: flex; flex-direction: column; gap: .45rem; }
+.converter-group label {
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--color-muted);
+}
+
+/* Input con prefijo o sufijo */
+.input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+}
+.input-wrap:focus-within {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.18);
+}
+.input-affix {
+    background: #f8f9fa;
+    padding: .5rem .75rem;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    border: none;
+    white-space: nowrap;
+}
+.input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: .5rem .75rem;
+    font-size: .92rem;
+    background: #fff;
+    min-width: 0;
+}
+.input-wrap input::-webkit-inner-spin-button,
+.input-wrap input::-webkit-outer-spin-button { opacity: .5; }
+
+/* Boton calcular */
+.btn-calcular {
+    background: var(--color-gold);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: .5rem .9rem;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    width: 100%;
+}
+.btn-calcular:hover    { background: var(--color-gold-hover); color: #fff; transform: translateY(-1px); }
+.btn-calcular:disabled { background: #ccc; color: #888; cursor: not-allowed; transform: none; }
+
+/* Separador entre los dos sentidos de conversion */
+.conv-divider {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: #bbb;
+    font-size: .75rem;
+}
+.conv-divider::before,
+.conv-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e9ecef;
+}
+
+/* Caja de resultado */
+.resultado-box {
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    font-size: .9rem;
+    text-align: center;
+    display: none;
+    margin-top: auto;
+}
+.resultado-box.show {
+    display: block;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: #1a1a1a;
+    animation: fadeIn .3s ease;
+}
+.resultado-box.error {
+    display: block;
+    background: #fff5f5;
+    border: 1px solid rgba(220,53,69,0.3);
+    color: var(--color-danger);
+    font-size: .82rem;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Fuente en el pie de la pagina de mindicador */
+.mindicador-source {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    font-size: .82rem;
+    color: var(--color-muted);
+    text-align: center;
+    margin-top: 2rem;
+}
+.mindicador-source a { color: var(--color-gold); font-weight: 600; }
+
+@media (max-width: 767px) {
+    .indicador-valor { font-size: 1.3rem; }
+}
